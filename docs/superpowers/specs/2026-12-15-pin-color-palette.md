@@ -1,6 +1,6 @@
 ---
 type: plan
-status: draft
+status: decided
 title: Selectable color palettes from Pinterest pins
 summary: Add palette and direct-download controls beside the existing copy action. Extract colors locally, refine five samples, and copy individual colors or the full palette.
 date: 2026-12-15
@@ -42,12 +42,16 @@ This is similar to Adobe Color's image extraction interaction. It does not requi
 - Add browser scenarios for image and video poster pins, navigation, unavailable media, a failed download, clipboard denial, and keyboard use. Focused local checks before push: typecheck, affected unit tests, and relevant browser scenario. Full suite in continuous integration.
 - Update the Chrome Web Store listing, screenshots, and single-purpose explanation to cover copying and sampling pin image colors. Publish the update only after reviewing the store-facing text.
 
-## Decisions to approve
+## Decisions approved
 
 - Three controls per pin: copy, palette, and download. The download uses the current image-quality setting and a simple safe filename. The more elaborate artificial-intelligence filename fallback and multi-pin ZIP remain in the existing roadmap item.
 - Five colors by default, with individual sample markers that can be moved. This offers immediate results and precise adjustment without a separate editor page. The tradeoff is a somewhat larger panel than a simple swatch list.
 - Hexadecimal values are the initial output. This keeps copy behavior unambiguous. Other color formats can be added only if actual use calls for them.
 - Color extraction stays fully local in the browser. This avoids a service dependency and keeps the existing privacy posture.
+
+## Decision record
+
+Marlin approved the three-control plan on 2026-12-15 and requested implementation in a fresh Herdr space using Astra 6.3. The separate smart-filename and multi-pin-download item remains outside this branch.
 
 ## Build boundary
 
