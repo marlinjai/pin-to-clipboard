@@ -1,4 +1,4 @@
-<!-- aos:generated sha256=940a544cc681a059282b4accfbc95f53528ca820e9a9fa49a1588f87cb9b9ae8: this file is written by the Agentic OS (os.lumitra.co), do not edit it by hand. Use `aos roadmap` or os.lumitra.co. -->
+<!-- aos:generated sha256=6acb68689cc9bebf64e12842eac8a20835c0a1bba919e14a05ef69e558d516df: this file is written by the Agentic OS (os.lumitra.co), do not edit it by hand. Use `aos roadmap` or os.lumitra.co. -->
 # Roadmap
 
 **This file is the only index of open work in this repository.** Every open item has exactly one home: a plan under `docs/superpowers/plans/` or `docs/superpowers/specs/` when it carries a decision or a sequence (the line here links it), or a single line under Leftovers when it does not. Every open line ends with the date it was last confirmed. `roadmap-check` in CI fails a line older than 30 days, an open line on a finished plan, or a live plan indexed nowhere. Rule and line grammar: `document-lifecycle.md` in the `knowledge-base` repository, section 4.
@@ -26,4 +26,4 @@ This repository has been dormant since 2026-05-23. Its default branch is `master
       itself needs no further input from Marlin, but implementing three new
       features in a dormant repo is bigger than this home-and-close session
       (2026-12-15) <!-- aos:LUM-641 -->
-- [ ] Add Pinterest pin controls for a local, selectable five-color palette and direct image download after the draft plan is approved. [plan](docs/superpowers/specs/2026-12-15-pin-color-palette.md) (2026-12-15) <!-- aos:LUM-1664 -->
+- [ ] Implement the approved Pinterest pin controls: local selectable five-color palette and direct image download. [plan](docs/superpowers/specs/2026-12-15-pin-color-palette.md) (2026-12-15) <!-- aos:LUM-1664 -->
