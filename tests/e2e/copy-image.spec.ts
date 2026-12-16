@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { launchWithExtension, servePinterestFixture } from "./helpers";
+import sharp from "sharp";
 
 // Skipped by default: requires headed Chromium with extension loading,
 // which is not available in this sandboxed/CI environment. Run locally
@@ -11,12 +12,12 @@ test.skip(
 
 test("button appears on grid cards and writes to clipboard", async () => {
   const ctx = await launchWithExtension();
-  // Intercept i.pinimg.com to serve a minimal JPEG body.
+  const jpeg = await sharp({create:{width:240,height:180,channels:3,background:"red"}}).jpeg().toBuffer();
   await ctx.route("https://i.pinimg.com/**/*", (route) =>
     route.fulfill({
       status: 200,
       contentType: "image/jpeg",
-      body: Buffer.from([0xff, 0xd8, 0xff, 0xd9]),
+      body: jpeg,
     })
   );
   const url = await servePinterestFixture(ctx, "board.html");
@@ -28,7 +29,7 @@ test("button appears on grid cards and writes to clipboard", async () => {
   );
   await page.waitForSelector("[data-ptc-toast=ok]");
   const count = await page.evaluate(() =>
-    navigator.clipboard.read().then((items) => items.length)
+    navigator.clipboard.read().then((items) => items.filter(item => item.types.includes("image/png")).length)
   );
   expect(count).toBeGreaterThan(0);
   await ctx.close();

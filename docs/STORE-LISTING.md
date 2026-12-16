@@ -8,18 +8,18 @@ Pin to Clipboard
 
 ## Short description (max 132 characters)
 
-One-click copy of any Pinterest pin's image to your clipboard, straight from the board, home feed, or search.
+Copy a Pinterest image, sample five colors or download the image directly from a pin.
 
 ## Detailed description
 
-Pinterest only lets you "Copy Image" from a pin's detail page. Pin to Clipboard adds a small red copy button to every pin on the board view, home feed, and search results, so you can grab an image and paste it anywhere with one click.
+Hover over a pin or tab to its controls. Choose Extract colors, then drag a marker or move it with the arrow keys. Click a swatch to copy one hexadecimal value or Copy palette to copy all five, separated by commas. Closing the panel discards your edits. Video pins use the poster for colors and image downloads.
 
 **What it does**
 
-- Adds a hover-only copy button to each pin on the grid, home, and search.
+- Copy, sample or download from boards, home, search and pin details.
 - One click copies the full-resolution image (or the largest available size) to your system clipboard, ready to paste into Google Docs, Slack, Figma, Notion, an email, or anywhere else.
 - Works on video pins too: copies the poster image on the grid, and on the pin detail page you can choose to copy the video URL or download it.
-- Keyboard accessible: the button is a real `<button>` with an aria-label, focusable, activated with Enter or Space.
+- Press Enter or Space to activate a control and Escape to close the palette.
 
 **Settings (toolbar icon)**
 
@@ -28,7 +28,7 @@ Pinterest only lets you "Copy Image" from a pin's detail page. Pin to Clipboard 
 
 **Privacy**
 
-Pin to Clipboard collects nothing. No analytics, no telemetry, no remote code. The only stored state is your two extension settings, synced via Chrome's own `storage.sync`. The extension only runs on `pinterest.com` and only fetches the specific media you click to copy. See `docs/PRIVACY-AND-PERMISSIONS.md` in the source repository for the full permission rationale.
+Pin to Clipboard collects nothing. No analytics, no telemetry, no remote code. The only stored state is your two extension settings, synced via Chrome's own `storage.sync`. The extension only runs on `pinterest.com` and only fetches the specific media you select. See `docs/PRIVACY-AND-PERMISSIONS.md` in the source repository for the full permission rationale.
 
 **Open source**
 
@@ -40,16 +40,16 @@ Productivity
 
 ## Single purpose (form field)
 
-Copy a Pinterest pin's image to the user's clipboard with one click. The optional video URL/download on the pin detail page is a subordinate convenience of the same copy action.
+Reuse selected Pinterest media in your work by copying the image, its colors or a video link, or saving the media locally.
 
 ## Permission justifications
 
 Paste these verbatim into the per-permission justification fields in the dashboard.
 
 - **storage**: "Stores only the user's two extension settings (image quality, video action). No browsing data, no media, no identifiers."
-- **downloads**: "Used only to save a Pinterest video when the user explicitly clicked the copy button with the Download setting selected."
-- **host `*://*.pinterest.com/*`**: "The extension only operates on Pinterest pages, where it injects the copy button."
-- **host `*://i.pinimg.com/*`** and **`*://v.pinimg.com/*`**: "Fetches the specific media the user clicked to copy. No background traffic, no other requests."
+- **downloads**: "Saves images and video posters on request, and videos when the selected video action includes download."
+- **host `*://*.pinterest.com/*`**: "The extension only operates on Pinterest pages, where it adds media controls."
+- **host `*://i.pinimg.com/*`** and **`*://v.pinimg.com/*`**: "Fetches the specific media the user selected. No background traffic, no other requests."
 
 ## Privacy practices form
 
@@ -74,12 +74,8 @@ https://marlinjai.github.io/pin-to-clipboard/privacy.html
 
 Final 1280x800 PNGs ready for upload live in `screenshots/`:
 
-- `screenshots/01.png`
-- `screenshots/02.png`
-- `screenshots/03.png`
-- `screenshots/04.png`
 
-Raw captures go in `screenshots/sources/` (gitignored). Run `npm run build:screenshots` to regenerate the store-ready PNGs from the raw sources.
+Use `screenshots/05.png` for the palette editor and three controls. Earlier captures show the previous version.
 
 ## Pre-submission checklist
 
@@ -87,7 +83,7 @@ Raw captures go in `screenshots/sources/` (gitignored). Run `npm run build:scree
 - [ ] `npm test` is green.
 - [ ] `dist/` zipped (skip `node_modules`, source maps optional).
 - [ ] Privacy policy URL live and public.
-- [ ] All five screenshots captured.
+- [ ] Current screenshot reviewed.
 - [ ] Pasted permission justifications above.
 - [ ] Declared "no data collected" + "no remote code" in the privacy form.
 - [ ] Version bumped in `src/manifest.json`.

@@ -1,6 +1,8 @@
 # Pin to Clipboard
 
-Chrome MV3 extension that adds a one-click copy button to Pinterest pins on the board view, home feed, and search results.
+Copy a Pinterest image, sample five colors or download the image directly from a pin.
+
+Hover over a pin or tab to its controls. Choose Extract colors, then drag a marker or move it with the arrow keys. Click a swatch to copy one hexadecimal value or Copy palette to copy all five, separated by commas. Closing the panel discards your edits. Video pins use the poster for colors and image downloads.
 
 ## Develop
 
@@ -8,6 +10,8 @@ Chrome MV3 extension that adds a one-click copy button to Pinterest pins on the 
 - `npm run build:watch`
 - Load `dist/` as an unpacked extension at `chrome://extensions`
 - `npm test` (unit, vitest), `PTC_E2E=1 npm run e2e` (Playwright, env-gated)
+
+Run `npm run verify` for types, build and unit tests. For the Chrome fixture, serve `dist/` on localhost port 49186 and run `dev-browser-auto < scripts/check-palette.js`. It uses the built content script with simulated extension and clipboard responses.
 
 ## Icons
 
