@@ -1,6 +1,8 @@
 import { findPinCards, classifyCard, extractCandidateImageUrl, extractVideoSources } from "./pin-detection";
-import { attachHoverButton } from "./hover-button";
-import { copyImage } from "./clipboard";
+import { attachHoverButton, state } from "./hover-button";
+import { copyImage, send } from "./clipboard";
+import { imageBlob } from './palette';
+import { openPalette } from './panel';
 import { showToast } from "./toast";
 import { getSettings } from "../options/storage";
 
@@ -18,7 +20,7 @@ function pinIdFromCard(card: HTMLElement): string {
   return (
     card.dataset.pinId ??
     card.querySelector<HTMLAnchorElement>("a[href*='/pin/']")?.href.match(/\/pin\/(\d+)/)?.[1] ??
-    Math.random().toString(36).slice(2)
+    location.pathname.match(/\/pin\/(\d+)/)?.[1] ?? 'image'
   );
 }
 
@@ -88,11 +90,53 @@ async function handleClick(
   }
 }
 
+async function imageAction(card: HTMLElement, button: HTMLButtonElement) {
+  const poster = classifyCard(card) === 'video';
+  const candidate = () => poster ? extractVideoSources(card).posterUrl : extractCandidateImageUrl(card);
+  const candidateUrl = candidate();
+  const pinId = pinIdFromCard(card);
+  const route = location.href;
+  const valid = () => route === location.href && pinId === pinIdFromCard(card) &&
+    poster === (classifyCard(card) === 'video') && candidateUrl === candidate();
+  const args = async () => {
+    if (!candidateUrl) throw new Error('Missing image');
+    const {imageQuality: quality} = await getSettings();
+    if (!button.isConnected || !valid()) throw new Error('Pin changed');
+    return {pinId, candidateUrl, quality};
+  };
+  if (button.dataset.ptc === 'palette') {
+    return openPalette(button, poster, valid, async () => {
+      const result = await send({type:'PALETTE_IMAGE', ...await args()});
+      if (!result.ok || result.type !== 'IMAGE') throw new Error('Unavailable');
+      return imageBlob(result);
+    });
+  }
+  state(button, 'loading');
+  try {
+    const alt = card.querySelector('img')?.alt ?? '';
+    const result = await send({type:'DOWNLOAD_IMAGE', ...await args(), alt});
+    if (!result.ok || result.type !== 'DOWNLOAD') throw new Error('Failed');
+    state(button, result.complete ? 'ok' : 'idle');
+    showToast(result.complete ? (poster ? 'Video poster downloaded' : 'Image downloaded') :
+      'Check Chrome Downloads for progress', result.complete ? 'ok' : 'info');
+  } catch (error) {
+    state(button, 'error');
+    showToast(isContextInvalidated(error) ? 'Extension updated. Reload Pinterest.' :
+      'Download failed. Reload the pin and retry.', 'error', 4000);
+  } finally {
+    setTimeout(() => { if (button.dataset.state !== 'loading') state(button,'idle'); }, 1800);
+  }
+}
+
 function scan(root: ParentNode) {
   for (const card of findPinCards(root as Document | HTMLElement)) {
-    const api = attachHoverButton(card, (c) =>
-      handleClick(c, api.setState as (s: "loading" | "ok" | "error") => void)
-    );
+    const api = attachHoverButton(card, async c => {
+      api.setState('loading');
+      await handleClick(c, api.setState);
+      setTimeout(() => {
+        if (c.querySelector('[data-ptc=copy]')?.getAttribute('data-state') !== 'loading') api.setState('idle');
+      }, 1800);
+    }, imageAction);
   }
 }
 

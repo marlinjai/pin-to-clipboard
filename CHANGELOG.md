@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 (2026-12-16)
+
+- Added five editable local color samples and direct image downloads, including video posters.
+- Kept image resolution separate for each source and quality setting.
+
 ## 0.1.1 : 2026-05-23
 
 ### Fixed

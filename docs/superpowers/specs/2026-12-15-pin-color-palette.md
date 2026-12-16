@@ -1,6 +1,6 @@
 ---
 type: plan
-status: decided
+status: completed
 title: Selectable color palettes from Pinterest pins
 summary: Add palette and direct-download controls beside the existing copy action. Extract colors locally, refine five samples, and copy individual colors or the full palette.
 date: 2026-12-15

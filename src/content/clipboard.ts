@@ -1,5 +1,5 @@
 import { ImageQuality, Message, Response } from "../shared/types";
-import { base64ToBytes } from "../shared/base64";
+import { imageBlob } from './palette';
 
 export interface CopyArgs {
   pinId: string;
@@ -13,7 +13,7 @@ export interface CopyResult {
   errorMessage?: string;
 }
 
-async function send(msg: Message): Promise<Response> {
+export async function send(msg: Message): Promise<Response> {
   const r = (await chrome.runtime.sendMessage(msg)) as Response;
   if (!r) throw new Error("service worker returned no response");
   return r;
@@ -54,9 +54,7 @@ async function buildPngBlob(args: CopyArgs): Promise<Blob> {
       fallbackUrl: args.candidateUrl,
     });
   }
-  const sourceBlob = new Blob([base64ToBytes(r.base64) as BlobPart], {
-    type: r.mimeType,
-  });
+  const sourceBlob = imageBlob(r);
   if (r.mimeType === "image/png") return sourceBlob;
   try {
     return await transcodeToPng(sourceBlob);

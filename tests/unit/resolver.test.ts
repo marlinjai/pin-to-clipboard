@@ -13,6 +13,14 @@ function mockFetch(map: Probe) {
 beforeEach(() => __resetCache());
 
 describe("resolveBestUrl", () => {
+  it('isolates simultaneous quality settings and replacement media on the same pin', async () => {
+    const a = 'https://i.pinimg.com/236x/a.jpg';
+    const b = a.replace('a.jpg','b.jpg');
+    const urls = [a.replace('236x','originals'),a.replace('236x','1200x'),b.replace('236x','1200x')];
+    mockFetch(Object.fromEntries(urls.map(u=>[u,200])));
+    const results = await Promise.all([resolveBestUrl('1',a,'original'),resolveBestUrl('1',a,'largest-available'),resolveBestUrl('1',b,'largest-available')]);
+    expect(results.map(r=>r.url)).toEqual(urls);
+  });
   it("returns the displayed url as floor when no larger size is reachable", async () => {
     mockFetch({ "https://i.pinimg.com/236x/aa/bb/cc/x.jpg": 200 });
     const r = await resolveBestUrl(

@@ -39,7 +39,7 @@ function candidatesFor(displayed: string, quality: ImageQuality): string[] {
 
 async function probe(url: string): Promise<number> {
   try {
-    const res = await fetch(url, { method: "HEAD" });
+    const res = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(2500) });
     return res.status;
   } catch {
     return 0;
@@ -51,9 +51,10 @@ export async function resolveBestUrl(
   displayed: string,
   quality: ImageQuality
 ): Promise<Resolved> {
-  const cached = cache.get(pinId);
+  const key = JSON.stringify([pinId, displayed, quality]);
+  const cached = cache.get(key);
   if (cached) return cached;
-  const pending = inflight.get(pinId);
+  const pending = inflight.get(key);
   if (pending) return pending;
   const task = (async () => {
     const candidates = candidatesFor(displayed, quality).slice(0, MAX_PROBES);
@@ -62,19 +63,19 @@ export async function resolveBestUrl(
       const s = await probe(u);
       if (s === 200) {
         const r = { url: u, backoff };
-        cache.set(pinId, r);
+        if (cache.size >= 128) cache.delete(cache.keys().next().value!);
+        cache.set(key, r);
         return r;
       }
       if (s === 429 || s === 403) backoff = true;
     }
     const fallback = { url: displayed, backoff };
-    cache.set(pinId, fallback);
     return fallback;
   })();
-  inflight.set(pinId, task);
+  inflight.set(key, task);
   try {
     return await task;
   } finally {
-    inflight.delete(pinId);
+    inflight.delete(key);
   }
 }

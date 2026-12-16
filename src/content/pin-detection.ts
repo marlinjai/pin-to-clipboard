@@ -33,7 +33,7 @@ export function extractCandidateImageUrl(card: HTMLElement): string | null {
   const img = card.querySelector<HTMLImageElement>("img");
   if (!img) return null;
   const fromSrcset = pickLargestSrcset(img);
-  const candidate = fromSrcset ?? img.currentSrc ?? img.src;
+  const candidate = fromSrcset || img.currentSrc || img.src;
   if (!candidate || candidate.startsWith("data:")) return null;
   if (!/i\.pinimg\.com/.test(candidate)) return null;
   // Placeholder guard: tiny rendered size means LQIP not hydrated.

@@ -16,11 +16,12 @@ export const DEFAULT_SETTINGS: Settings = {
 // are decoded in the receiving context. See shared/base64.ts.
 export type Message =
   | {
-      type: "COPY_IMAGE";
+      type: "COPY_IMAGE" | "PALETTE_IMAGE";
       pinId: string;
       candidateUrl: string;
       quality: ImageQuality;
     }
+  | { type: "DOWNLOAD_IMAGE"; pinId: string; candidateUrl: string; quality: ImageQuality; alt: string }
   | { type: "VIDEO_ACTION"; pinId: string; sources: VideoSources };
 
 export type Response =
@@ -31,6 +32,7 @@ export type Response =
       mimeType: string;
       resolvedUrl: string;
     }
+  | { ok: true; type: "DOWNLOAD"; complete: boolean }
   | { ok: true; type: "VIDEO_DONE"; copiedUrl?: string; downloaded?: boolean }
   | { ok: false; code: ErrorCode; message: string; fallbackUrl?: string };
 
