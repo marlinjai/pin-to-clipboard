@@ -61,7 +61,7 @@ https://marlinjai.github.io/pin-to-clipboard/privacy.html
 
 ## Store icon
 
-`src/assets/store-icon.png` (128 x 128 PNG) : Pinterest-red squircle with the white copy glyph, rendered via Nano Banana 2 from `scripts/store-icon-prompt.json`. Source render at `src/assets/icon-source.jpg`. Regenerate with `npm run build:icons`.
+Upload `src/assets/store-icon.png` (128 by 128 pixels). Run `npm run build:icons` to regenerate the toolbar, website and store artwork from `src/assets/icon.svg`.
 
 ## Screenshots
 

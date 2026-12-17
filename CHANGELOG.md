@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 (2026-12-17)
+
+- Unified the toolbar, store and website icons around the selected Color Stack design.
+
 ## 0.2.1 (2026-12-17)
 
 - Updated the store title, summary, description and screenshots. Extension behavior and permissions are unchanged.

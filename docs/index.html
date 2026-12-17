@@ -21,13 +21,7 @@
       a { color: #ff6b80; }
     }
     main { max-width: 640px; width: 100%; }
-    .icon {
-      width: 88px; height: 88px;
-      background: #E60023; border-radius: 20px;
-      display: grid; place-items: center;
-      box-shadow: 0 6px 18px rgba(230, 0, 35, .22);
-    }
-    .icon svg { width: 52px; height: 52px; color: #fff; }
+    .icon { width: 88px; height: 88px; }
     h1 { font-size: 36px; margin: 28px 0 8px; letter-spacing: -0.02em; }
     .tag { color: #666; margin: 0 0 28px; font-size: 18px; }
     @media (prefers-color-scheme: dark) { .tag { color: #aaa; } }
@@ -46,12 +40,7 @@
 </head>
 <body>
   <main>
-    <div class="icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="9" y="9" width="13" height="13" rx="2"/>
-        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-      </svg>
-    </div>
+    <img class="icon" src="icon.svg" alt="">
     <h1>Pin to Clipboard</h1>
     <p class="tag">Copy a Pinterest image, sample five colors or download the image directly from a pin.</p>
     <p>Hover over a pin or tab to its controls. Choose Extract colors, then drag a marker or move it with the arrow keys. Click a swatch to copy one hexadecimal value or Copy palette to copy all five, separated by commas. Closing the panel discards your edits. Video pins use the poster for colors and image downloads.</p>
