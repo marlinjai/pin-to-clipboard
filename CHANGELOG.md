@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (2026-12-17)
+
+- Updated the store title, summary, description and screenshots. Extension behavior and permissions are unchanged.
+
 ## 0.2.0 (2026-12-16)
 
 - Added five editable local color samples and direct image downloads, including video posters.

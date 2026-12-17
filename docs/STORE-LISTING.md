@@ -4,35 +4,28 @@ Ready-to-paste text for the Chrome Web Store developer dashboard.
 
 ## Name
 
-Pin to Clipboard
+Pin to Clipboard for Pinterest
 
 ## Short description (max 132 characters)
 
-Copy a Pinterest image, sample five colors or download the image directly from a pin.
+Copy Pinterest images in one click, extract a five-color palette or download an image straight from your board.
 
 ## Detailed description
 
-Hover over a pin or tab to its controls. Choose Extract colors, then drag a marker or move it with the arrow keys. Click a swatch to copy one hexadecimal value or Copy palette to copy all five, separated by commas. Closing the panel discards your edits. Video pins use the poster for colors and image downloads.
+Building a mood board in Figma? Copy a Pinterest image straight from search results and paste it into your design. If it’s the colors you want, turn the same pin into a five-color palette.
 
-**What it does**
+Copy an image
+Hover over a pin and click the red copy button. Paste into Figma, Google Slides or a message without saving a file first. Works on boards, the home feed, search results and individual pins.
 
-- Copy, sample or download from boards, home, search and pin details.
-- One click copies the full-resolution image (or the largest available size) to your system clipboard, ready to paste into Google Docs, Slack, Figma, Notion, an email, or anywhere else.
-- Works on video pins too: copies the poster image on the grid, and on the pin detail page you can choose to copy the video URL or download it.
-- Press Enter or Space to activate a control and Escape to close the palette.
+Pick five colors
+Choose Extract colors to get five samples from the image. Drag any marker or use the arrow keys to fine-tune it. Click a swatch to copy its hexadecimal color code, or copy all five as a comma-separated list.
 
-**Settings (toolbar icon)**
+Download an image
+Save the image directly from the pin. Choose the original or largest available size in settings. For video pins, the image and palette tools use the poster.
 
-- Image quality: largest available (fast) or original (highest resolution).
-- Video action on the pin detail page: copy URL, download, or both.
+Color sampling runs locally in Chrome. No extra account or analytics. The extension saves only your two preferences in Chrome. Closing the palette clears your edits.
 
-**Privacy**
-
-Pin to Clipboard collects nothing. No analytics, no telemetry, no remote code. The only stored state is your two extension settings, synced via Chrome's own `storage.sync`. The extension only runs on `pinterest.com` and only fetches the specific media you select. See `docs/PRIVACY-AND-PERMISSIONS.md` in the source repository for the full permission rationale.
-
-**Open source**
-
-MIT licensed. Source: https://github.com/marlinjai/pin-to-clipboard
+Pin to Clipboard is an independent extension and is not affiliated with Pinterest.
 
 ## Category
 
@@ -72,10 +65,11 @@ https://marlinjai.github.io/pin-to-clipboard/privacy.html
 
 ## Screenshots
 
-Final 1280x800 PNGs ready for upload live in `screenshots/`:
+Upload the 1280 by 800 images from `screenshots/store/` in this order.
 
-
-Use `screenshots/05.png` for the palette editor and three controls. Earlier captures show the previous version.
+1. `palette.png` shows the five editable colors.
+2. `copy.png` highlights the copy button.
+3. `download.png` highlights the download button.
 
 ## Pre-submission checklist
 

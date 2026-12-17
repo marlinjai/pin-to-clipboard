@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Pin to Clipboard",
-  "description": "Copy a Pinterest image, sample five colors or download the image directly from a pin.",
-  "version": "0.2.0",
+  "name": "Pin to Clipboard for Pinterest",
+  "description": "Copy Pinterest images in one click, extract a five-color palette or download an image straight from your board.",
+  "version": "0.2.1",
   "icons": {
     "16": "assets/icon-16.png",
     "48": "assets/icon-48.png",
