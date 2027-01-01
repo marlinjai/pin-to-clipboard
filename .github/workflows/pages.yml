@@ -21,10 +21,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      actions: read # release-gate reads the test runs of this commit
-      contents: read
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
       - uses: actions/jekyll-build-pages@v1
@@ -33,25 +30,30 @@ jobs:
           destination: ./_site
       - name: Internal documents stay out of the public site
         run: |
-          test -s _site/index.html && test -s _site/privacy.html
+          test -s _site/index.html
+          test -s _site/privacy.html
           if find _site | grep -iE 'superpowers|PERMISSIONS|STORE-LISTING'; then
             echo "::error::An internal document would be published (docs/_config.yml, exclude)."
             exit 1
           fi
       - uses: actions/upload-pages-artifact@v3
-      - uses: marlinjai/actions-shared/release-gate@release-gate-v1
-        with:
-          workflows: verify.yml
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
+      actions: read # release-gate reads the test runs of this commit
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Here and not in `build`: re-running only this job has to ask again.
+      - uses: marlinjai/actions-shared/release-gate@release-gate-v1
+        with:
+          workflows: verify.yml
       - id: deployment
         uses: actions/deploy-pages@v4
