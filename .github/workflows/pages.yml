@@ -55,5 +55,19 @@ jobs:
       - uses: marlinjai/actions-shared/release-gate@release-gate-v1
         with:
           workflows: verify.yml
+      # release-gate lets the parent's tests speak for a Markdown-only [skip ci] commit.
+      # Pages builds from Markdown sources too, so this commit needs its own run.
+      - name: This very commit was tested
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          state=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/verify.yml/runs?head_sha=$GITHUB_SHA&per_page=100" \
+            --jq '[.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch" or .event == "merge_group")] | sort_by(.id) | last | if . == null then "absent" elif .status == "completed" then .conclusion else .status end')
+          if [ "$state" != "success" ]; then
+            echo "::error::verify.yml is '$state' for $GITHUB_SHA: not published. Run the Verify workflow on this commit by hand, then this one again."
+            exit 1
+          fi
       - id: deployment
         uses: actions/deploy-pages@v4

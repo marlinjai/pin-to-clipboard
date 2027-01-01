@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [master]
+  # By hand, for a commit that skipped CI: Pages publishes only a tested commit.
+  workflow_dispatch:
 
 jobs:
   # The root ROADMAP.md is the only index of open work; plans under
