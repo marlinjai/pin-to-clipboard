@@ -1,0 +1,73 @@
+# Publishes docs/ (landing page and privacy policy) to GitHub Pages, only after the tests
+# of the commit passed. GitHub's own "deploy from a branch" published without waiting.
+# docs/_config.yml decides which files stay out of the public site.
+name: Pages
+
+on:
+  push:
+    # Every commit, not only those that change docs/: a fix elsewhere has to publish what
+    # a failed test held back.
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time, in order; one that started is never cut off.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+          destination: ./_site
+      - name: Internal documents stay out of the public site
+        run: |
+          test -s _site/index.html
+          test -s _site/privacy.html
+          if find _site | grep -iE 'superpowers|PERMISSIONS|STORE-LISTING'; then
+            echo "::error::An internal document would be published (docs/_config.yml, exclude)."
+            exit 1
+          fi
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read # release-gate reads the test runs of this commit
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Here and not in `build`: re-running only this job has to ask again.
+      - uses: marlinjai/actions-shared/release-gate@release-gate-v1
+        with:
+          workflows: verify.yml
+      # release-gate lets the parent's tests speak for a Markdown-only [skip ci] commit.
+      # Pages builds from Markdown sources too, so this commit needs its own run.
+      - name: This very commit was tested
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          state=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/verify.yml/runs?head_sha=$GITHUB_SHA&per_page=100" \
+            --jq '[.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch" or .event == "merge_group")] | sort_by(.id) | last | if . == null then "absent" elif .status == "completed" then .conclusion else .status end')
+          if [ "$state" != "success" ]; then
+            echo "::error::verify.yml is '$state' for $GITHUB_SHA: not published. Run the Verify workflow on this commit by hand, then this one again."
+            exit 1
+          fi
+      - id: deployment
+        uses: actions/deploy-pages@v4
